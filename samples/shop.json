@@ -1,0 +1,307 @@
+{
+  "schema": 1,
+  "app": {
+    "name": "Shop",
+    "id": "com.example.shop",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "languages": [
+      "en"
+    ],
+    "defaultLanguage": "en",
+    "minOS": {
+      "ios": "17.0",
+      "android": 26
+    }
+  },
+  "settings": {
+    "level": "intermediate",
+    "chatLanguages": [
+      "en"
+    ],
+    "tests": false
+  },
+  "theme": {
+    "primary": "#1565C0",
+    "secondary": null,
+    "tertiary": null,
+    "dark": "system"
+  },
+  "data": {
+    "source": "api",
+    "baseUrl": "https://api.example.com/v1",
+    "auth": "token",
+    "offlineWrites": false
+  },
+  "auth": {
+    "type": [
+      "email",
+      "google",
+      "apple"
+    ],
+    "register": true,
+    "forgot": true,
+    "guest": true
+  },
+  "capabilities": [
+    "images"
+  ],
+  "permissions": [
+    {
+      "type": "camera",
+      "page": 4,
+      "reason": {
+        "en": "Scan product barcodes"
+      }
+    },
+    {
+      "type": "photos",
+      "page": 4,
+      "reason": {
+        "en": "Pick a product photo"
+      }
+    }
+  ],
+  "models": {
+    "Product": {
+      "id": {
+        "type": "String",
+        "required": true
+      },
+      "name": {
+        "type": "String",
+        "required": true
+      },
+      "price": {
+        "type": "Double",
+        "required": true
+      },
+      "description": {
+        "type": "String"
+      },
+      "imageUrl": {
+        "type": "URL"
+      },
+      "tags": {
+        "type": "[String]"
+      }
+    },
+    "CartItem": {
+      "id": {
+        "type": "String",
+        "required": true
+      },
+      "name": {
+        "type": "String",
+        "required": true
+      },
+      "price": {
+        "type": "Double",
+        "required": true
+      },
+      "quantity": {
+        "type": "Int",
+        "required": true
+      }
+    }
+  },
+  "enums": {},
+  "endpoints": [
+    {
+      "id": "getProducts",
+      "method": "GET",
+      "path": "/products",
+      "returns": "[Product]"
+    },
+    {
+      "id": "getProduct",
+      "method": "GET",
+      "path": "/products/{id}",
+      "returns": "Product"
+    },
+    {
+      "id": "getCartItems",
+      "method": "GET",
+      "path": "/cart-items",
+      "returns": "[CartItem]"
+    },
+    {
+      "id": "deleteCartItem",
+      "method": "DELETE",
+      "path": "/cart-items/{id}"
+    }
+  ],
+  "components": {
+    "ProductCard": {
+      "model": "Product",
+      "fields": [
+        {
+          "n": 1,
+          "bind": "name"
+        },
+        {
+          "n": 2,
+          "bind": "price"
+        },
+        {
+          "n": 3,
+          "bind": "tags",
+          "rule": "first 2, then +N more"
+        }
+      ],
+      "tap": 2
+    }
+  },
+  "pages": [
+    {
+      "n": 1,
+      "name": "Products",
+      "kind": "list",
+      "tab": true,
+      "icon": "home",
+      "status": "todo",
+      "description": "All products.",
+      "args": {},
+      "empty": {
+        "text": "No products yet"
+      },
+      "elements": [
+        {
+          "id": "A",
+          "type": "title",
+          "text": "Products"
+        },
+        {
+          "id": "B",
+          "type": "search",
+          "text": "Search products"
+        },
+        {
+          "id": "C",
+          "type": "list",
+          "of": "ProductCard",
+          "load": "getProducts",
+          "offline": true
+        },
+        {
+          "id": "D",
+          "type": "primary-action",
+          "text": "Scan",
+          "link": {
+            "to": 4,
+            "kind": "push"
+          }
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "name": "Product",
+      "kind": "detail",
+      "tab": false,
+      "status": "todo",
+      "description": "One product.",
+      "model": "Product",
+      "load": "getProduct",
+      "args": {
+        "id": "String"
+      },
+      "elements": [
+        {
+          "id": "A",
+          "type": "title",
+          "bind": "name"
+        },
+        {
+          "id": "B",
+          "type": "image",
+          "bind": "imageUrl"
+        },
+        {
+          "id": "C",
+          "type": "text",
+          "bind": "price"
+        },
+        {
+          "id": "D",
+          "type": "text",
+          "bind": "description"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "name": "Cart",
+      "kind": "custom",
+      "tab": true,
+      "icon": "cart",
+      "status": "todo",
+      "description": "Items in the cart with a total.",
+      "model": "CartItem",
+      "args": {},
+      "elements": []
+    },
+    {
+      "n": 4,
+      "name": "Scan",
+      "kind": "custom",
+      "tab": false,
+      "status": "todo",
+      "description": "Scan a barcode with the camera.",
+      "args": {},
+      "elements": []
+    },
+    {
+      "n": 5,
+      "name": "Settings",
+      "kind": "settings",
+      "tab": true,
+      "icon": "settings",
+      "status": "todo",
+      "description": "App settings.",
+      "args": {},
+      "elements": [
+        {
+          "id": "A",
+          "type": "title",
+          "text": "Settings"
+        },
+        {
+          "id": "B",
+          "type": "toggle",
+          "text": "Order updates"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "name": "Login",
+      "kind": "login",
+      "tab": false,
+      "status": "todo",
+      "args": {},
+      "elements": []
+    },
+    {
+      "n": 7,
+      "name": "Register",
+      "kind": "register",
+      "tab": false,
+      "status": "todo",
+      "args": {},
+      "elements": []
+    },
+    {
+      "n": 8,
+      "name": "Forgot Password",
+      "kind": "forgot",
+      "tab": false,
+      "status": "todo",
+      "args": {},
+      "elements": []
+    }
+  ],
+  "removedPages": []
+}

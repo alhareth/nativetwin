@@ -1,0 +1,422 @@
+{
+  "schema": 1,
+  "app": {
+    "name": "Notes",
+    "id": "com.example.notes",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "languages": [
+      "en",
+      "ar"
+    ],
+    "defaultLanguage": "en",
+    "minOS": {
+      "ios": "17.0",
+      "android": 26
+    }
+  },
+  "settings": {
+    "level": "beginner",
+    "chatLanguages": [
+      "en"
+    ],
+    "tests": false
+  },
+  "theme": {
+    "primary": "#F9A825",
+    "secondary": null,
+    "tertiary": null,
+    "dark": "system"
+  },
+  "data": {
+    "source": "mock",
+    "baseUrl": null,
+    "auth": "none",
+    "offlineWrites": false
+  },
+  "auth": {
+    "type": "none",
+    "register": false,
+    "forgot": false,
+    "guest": false
+  },
+  "capabilities": [],
+  "permissions": [],
+  "models": {
+    "Note": {
+      "id": {
+        "type": "String",
+        "required": true
+      },
+      "title": {
+        "type": "String",
+        "required": true
+      },
+      "body": {
+        "type": "String"
+      },
+      "pinned": {
+        "type": "Bool",
+        "default": false
+      },
+      "color": {
+        "type": "NoteColor"
+      },
+      "tags": {
+        "type": "[String]"
+      },
+      "reminder": {
+        "type": "Date"
+      },
+      "updatedAt": {
+        "type": "Date",
+        "required": true
+      }
+    }
+  },
+  "enums": {
+    "NoteColor": [
+      "plain",
+      "yellow",
+      "blue",
+      "green"
+    ]
+  },
+  "endpoints": [
+    {
+      "id": "getNotes",
+      "method": "GET",
+      "path": "/notes",
+      "returns": "[Note]"
+    },
+    {
+      "id": "getNote",
+      "method": "GET",
+      "path": "/notes/{id}",
+      "returns": "Note"
+    },
+    {
+      "id": "createNote",
+      "method": "POST",
+      "path": "/notes",
+      "body": "Note",
+      "returns": "Note"
+    },
+    {
+      "id": "updateNote",
+      "method": "PUT",
+      "path": "/notes/{id}",
+      "body": "Note",
+      "returns": "Note"
+    },
+    {
+      "id": "deleteNote",
+      "method": "DELETE",
+      "path": "/notes/{id}"
+    }
+  ],
+  "components": {
+    "NoteCard": {
+      "model": "Note",
+      "fields": [
+        {
+          "n": 1,
+          "bind": "title"
+        },
+        {
+          "n": 2,
+          "bind": "body",
+          "rule": "2 lines max"
+        },
+        {
+          "n": 3,
+          "bind": "tags",
+          "rule": "first 2, then +N more"
+        },
+        {
+          "n": 4,
+          "bind": "updatedAt",
+          "rule": "relative date"
+        }
+      ],
+      "tap": 2
+    }
+  },
+  "pages": [
+    {
+      "n": 1,
+      "name": "Notes",
+      "kind": "list",
+      "tab": true,
+      "icon": "list",
+      "status": "todo",
+      "description": "All notes, pinned first, newest next.",
+      "args": {},
+      "empty": {
+        "text": "No notes yet",
+        "action": 3
+      },
+      "elements": [
+        {
+          "id": "A",
+          "type": "title",
+          "text": "Notes"
+        },
+        {
+          "id": "B",
+          "type": "search",
+          "text": "Search notes"
+        },
+        {
+          "id": "C",
+          "type": "list",
+          "of": "NoteCard",
+          "load": "getNotes",
+          "offline": true
+        },
+        {
+          "id": "D",
+          "type": "primary-action",
+          "text": "+",
+          "link": {
+            "to": 3,
+            "kind": "sheet"
+          }
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "name": "Note",
+      "kind": "detail",
+      "tab": false,
+      "status": "todo",
+      "description": "One note in full.",
+      "model": "Note",
+      "load": "getNote",
+      "args": {
+        "id": "String"
+      },
+      "elements": [
+        {
+          "id": "A",
+          "type": "title",
+          "bind": "title"
+        },
+        {
+          "id": "B",
+          "type": "text",
+          "bind": "updatedAt"
+        },
+        {
+          "id": "C",
+          "type": "text",
+          "bind": "body"
+        },
+        {
+          "id": "D",
+          "type": "primary-action",
+          "text": "Edit",
+          "link": {
+            "to": 5,
+            "kind": "push",
+            "args": {
+              "id": "id"
+            }
+          }
+        },
+        {
+          "id": "E",
+          "type": "confirm",
+          "text": "Delete note?",
+          "load": "deleteNote",
+          "link": {
+            "kind": "back",
+            "result": "deleted"
+          }
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "name": "New Note",
+      "kind": "form",
+      "tab": false,
+      "status": "todo",
+      "description": "Write a new note.",
+      "model": "Note",
+      "args": {},
+      "elements": [
+        {
+          "id": "A",
+          "type": "title",
+          "text": "New Note"
+        },
+        {
+          "id": "B",
+          "type": "input",
+          "text": "Title",
+          "bind": "title"
+        },
+        {
+          "id": "C",
+          "type": "input",
+          "text": "Body",
+          "bind": "body"
+        },
+        {
+          "id": "D",
+          "type": "options",
+          "text": "Color",
+          "bind": "color"
+        },
+        {
+          "id": "E",
+          "type": "toggle",
+          "text": "Pin",
+          "bind": "pinned"
+        },
+        {
+          "id": "F",
+          "type": "button",
+          "text": "Save",
+          "load": "createNote",
+          "link": {
+            "kind": "back",
+            "result": "saved"
+          }
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "name": "Settings",
+      "kind": "settings",
+      "tab": true,
+      "icon": "settings",
+      "status": "todo",
+      "description": "App settings.",
+      "args": {},
+      "elements": [
+        {
+          "id": "A",
+          "type": "title",
+          "text": "Settings"
+        },
+        {
+          "id": "B",
+          "type": "section",
+          "text": "Display"
+        },
+        {
+          "id": "C",
+          "type": "options",
+          "text": "Sort by"
+        },
+        {
+          "id": "D",
+          "type": "toggle",
+          "text": "Show tags"
+        },
+        {
+          "id": "E",
+          "type": "section",
+          "text": "About"
+        },
+        {
+          "id": "F",
+          "type": "text",
+          "text": "Version"
+        },
+        {
+          "id": "G",
+          "type": "text",
+          "text": "ملاحظاتي"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "name": "Edit Note",
+      "kind": "form",
+      "tab": false,
+      "status": "todo",
+      "description": "Change a note and set a reminder.",
+      "model": "Note",
+      "load": "getNote",
+      "args": {
+        "id": "String"
+      },
+      "elements": [
+        {
+          "id": "A",
+          "type": "title",
+          "text": "Edit Note"
+        },
+        {
+          "id": "B",
+          "type": "input",
+          "text": "Title",
+          "bind": "title"
+        },
+        {
+          "id": "C",
+          "type": "input",
+          "text": "Body",
+          "bind": "body"
+        },
+        {
+          "id": "D",
+          "type": "date",
+          "text": "Reminder",
+          "bind": "reminder"
+        },
+        {
+          "id": "E",
+          "type": "toggle",
+          "text": "Pin",
+          "bind": "pinned"
+        },
+        {
+          "id": "F",
+          "type": "button",
+          "text": "Save",
+          "load": "updateNote",
+          "link": {
+            "kind": "back",
+            "result": "saved"
+          }
+        }
+      ]
+    }
+  ],
+  "removedPages": [],
+  "translations": {
+    "ar": {
+      "About": "حول",
+      "Blue": "أزرق",
+      "Body": "النص",
+      "Color": "اللون",
+      "Delete note?": "حذف الملاحظة؟",
+      "Display": "العرض",
+      "Edit Note": "تعديل الملاحظة",
+      "Green": "أخضر",
+      "New Note": "ملاحظة جديدة",
+      "No notes yet": "لا توجد ملاحظات بعد",
+      "Notes": "الملاحظات",
+      "Pin": "تثبيت",
+      "Plain": "عادي",
+      "Search notes": "البحث في الملاحظات",
+      "Settings": "الإعدادات",
+      "Show tags": "إظهار الوسوم",
+      "Title": "العنوان",
+      "Version": "الإصدار",
+      "Yellow": "أصفر",
+      "ملاحظاتي": "ملاحظاتي",
+      "Sort by": "الترتيب حسب",
+      "Reminder": "تذكير"
+    }
+  }
+}

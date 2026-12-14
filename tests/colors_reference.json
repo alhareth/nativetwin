@@ -1,0 +1,331 @@
+{
+ "source": "material-foundation/material-color-utilities (main), published tests",
+ "schemes": [
+  {
+   "from": "https://github.com/material-foundation/material-color-utilities/blob/main/swift/Tests/MaterialColorUtilitiesTests/SchemeTests/SchemeTonalSpotTests.swift",
+   "test": "testBlueLightScheme",
+   "seed": "#0000FF",
+   "dark": false,
+   "contrast": 0.0,
+   "expect": {
+    "primary": "#555992"
+   }
+  },
+  {
+   "from": "https://github.com/material-foundation/material-color-utilities/blob/main/swift/Tests/MaterialColorUtilitiesTests/SchemeTests/SchemeTonalSpotTests.swift",
+   "test": "testBlueDarkScheme",
+   "seed": "#0000FF",
+   "dark": true,
+   "contrast": 0.0,
+   "expect": {
+    "primary": "#BEC2FF"
+   }
+  },
+  {
+   "from": "https://github.com/material-foundation/material-color-utilities/blob/main/swift/Tests/MaterialColorUtilitiesTests/SchemeTests/SchemeTonalSpotTests.swift",
+   "test": "test3rdPartyLightScheme",
+   "seed": "#6750A4",
+   "dark": false,
+   "contrast": 0.0,
+   "expect": {
+    "primary": "#65558F",
+    "secondary": "#625B71",
+    "tertiary": "#7E5260",
+    "surface": "#FDF7FF",
+    "onSurface": "#1D1B20"
+   }
+  },
+  {
+   "from": "https://github.com/material-foundation/material-color-utilities/blob/main/swift/Tests/MaterialColorUtilitiesTests/SchemeTests/SchemeTonalSpotTests.swift",
+   "test": "test3rdPartyDarkScheme",
+   "seed": "#6750A4",
+   "dark": true,
+   "contrast": 0.0,
+   "expect": {
+    "primary": "#CFBDFE",
+    "secondary": "#CBC2DB",
+    "tertiary": "#EFB8C8",
+    "surface": "#141218",
+    "onSurface": "#E6E0E9"
+   }
+  },
+  {
+   "from": "https://github.com/material-foundation/material-color-utilities/blob/main/swift/Tests/MaterialColorUtilitiesTests/SchemeTests/SchemeTonalSpotTests.swift",
+   "test": "testLightSchemeFromHighChromaColor",
+   "seed": "#FA2BEC",
+   "dark": false,
+   "contrast": 0.0,
+   "expect": {
+    "primary": "#814C77",
+    "onPrimary": "#FFFFFF",
+    "primaryContainer": "#FFD7F3",
+    "onPrimaryContainer": "#67355E",
+    "secondary": "#6E5868",
+    "onSecondary": "#FFFFFF",
+    "secondaryContainer": "#F8DAEE",
+    "onSecondaryContainer": "#554050",
+    "tertiary": "#815343",
+    "onTertiary": "#FFFFFF",
+    "tertiaryContainer": "#FFDBD0",
+    "onTertiaryContainer": "#663C2D",
+    "error": "#BA1A1A",
+    "onError": "#FFFFFF",
+    "errorContainer": "#FFDAD6",
+    "onErrorContainer": "#93000A",
+    "background": "#FFF7F9",
+    "onBackground": "#201A1E",
+    "surface": "#FFF7F9",
+    "onSurface": "#201A1E",
+    "surfaceVariant": "#EEDEE7",
+    "onSurfaceVariant": "#4E444B",
+    "outline": "#80747B",
+    "outlineVariant": "#D2C2CB",
+    "shadow": "#000000",
+    "scrim": "#000000",
+    "inverseSurface": "#362E33",
+    "inverseOnSurface": "#FAEDF3",
+    "inversePrimary": "#F3B2E4"
+   }
+  },
+  {
+   "from": "https://github.com/material-foundation/material-color-utilities/blob/main/swift/Tests/MaterialColorUtilitiesTests/SchemeTests/SchemeTonalSpotTests.swift",
+   "test": "testDarkSchemeFromHighChromaColor",
+   "seed": "#FA2BEC",
+   "dark": true,
+   "contrast": 0.0,
+   "expect": {
+    "primary": "#F3B2E4",
+    "onPrimary": "#4D1F47",
+    "primaryContainer": "#67355E",
+    "onPrimaryContainer": "#FFD7F3",
+    "secondary": "#DBBED1",
+    "onSecondary": "#3E2A39",
+    "secondaryContainer": "#554050",
+    "onSecondaryContainer": "#F8DAEE",
+    "tertiary": "#F5B9A5",
+    "onTertiary": "#4C2619",
+    "tertiaryContainer": "#663C2D",
+    "onTertiaryContainer": "#FFDBD0",
+    "error": "#FFB4AB",
+    "onError": "#690005",
+    "errorContainer": "#93000A",
+    "onErrorContainer": "#FFDAD6",
+    "background": "#181216",
+    "onBackground": "#ECDFE5",
+    "surface": "#181216",
+    "onSurface": "#ECDFE5",
+    "surfaceVariant": "#4E444B",
+    "onSurfaceVariant": "#D2C2CB",
+    "outline": "#9A8D95",
+    "outlineVariant": "#4E444B",
+    "shadow": "#000000",
+    "scrim": "#000000",
+    "inverseSurface": "#ECDFE5",
+    "inverseOnSurface": "#362E33",
+    "inversePrimary": "#814C77"
+   }
+  }
+ ],
+ "palettes": [
+  {
+   "from": "https://github.com/material-foundation/material-color-utilities/blob/main/swift/Tests/MaterialColorUtilitiesTests/PalettesTest/TonalPalettesTests.swift",
+   "seed": "#0000FF",
+   "tones": {
+    "0": "#000000",
+    "10": "#00006E",
+    "20": "#0001AC",
+    "30": "#0000EF",
+    "40": "#343DFF",
+    "50": "#5A64FF",
+    "60": "#7C84FF",
+    "70": "#9DA3FF",
+    "80": "#BEC2FF",
+    "90": "#E0E0FF",
+    "95": "#F1EFFF",
+    "99": "#FFFBFF",
+    "100": "#FFFFFF",
+    "3": "#00003C"
+   }
+  }
+ ],
+ "cam": [
+  {
+   "from": "https://github.com/material-foundation/material-color-utilities/blob/main/dart/test/hct_test.dart",
+   "color": "red",
+   "expect": {
+    "hue": 27.408,
+    "chroma": 113.357,
+    "j": 46.445
+   },
+   "seed": "#FF0000"
+  },
+  {
+   "from": "https://github.com/material-foundation/material-color-utilities/blob/main/dart/test/hct_test.dart",
+   "color": "green",
+   "expect": {
+    "hue": 142.139,
+    "chroma": 108.41,
+    "j": 79.331
+   },
+   "seed": "#00FF00"
+  },
+  {
+   "from": "https://github.com/material-foundation/material-color-utilities/blob/main/dart/test/hct_test.dart",
+   "color": "blue",
+   "expect": {
+    "hue": 282.788,
+    "chroma": 87.23,
+    "j": 25.465
+   },
+   "seed": "#0000FF"
+  },
+  {
+   "from": "https://github.com/material-foundation/material-color-utilities/blob/main/dart/test/hct_test.dart",
+   "color": "black",
+   "expect": {
+    "hue": 0.0,
+    "chroma": 0.0,
+    "j": 0.0
+   },
+   "seed": "#000000"
+  },
+  {
+   "from": "https://github.com/material-foundation/material-color-utilities/blob/main/dart/test/hct_test.dart",
+   "color": "white",
+   "expect": {
+    "hue": 209.492,
+    "chroma": 2.869,
+    "j": 100.0
+   },
+   "seed": "#FFFFFF"
+  }
+ ],
+ "fixedTones": [
+  {
+   "from": "https://github.com/material-foundation/material-color-utilities/blob/main/dart/test/dynamic_color_test.dart",
+   "seed": "#FF0000",
+   "dark": true,
+   "contrast": 0.0,
+   "tolerance": 1.0,
+   "expect": {
+    "primaryFixed": 90.0,
+    "primaryFixedDim": 80.0,
+    "onPrimaryFixed": 10.0,
+    "onPrimaryFixedVariant": 30.0,
+    "secondaryFixed": 90.0,
+    "secondaryFixedDim": 80.0,
+    "onSecondaryFixed": 10.0,
+    "onSecondaryFixedVariant": 30.0,
+    "tertiaryFixed": 90.0,
+    "tertiaryFixedDim": 80.0,
+    "onTertiaryFixed": 10.0,
+    "onTertiaryFixedVariant": 30.0
+   }
+  }
+ ],
+ "contrast": [
+  {
+   "fn": "ratioOfTones",
+   "args": [
+    -10.0,
+    110.0
+   ],
+   "expect": 21.0
+  },
+  {
+   "fn": "lighter",
+   "args": [
+    90.0,
+    10.0
+   ],
+   "expect": -1.0
+  },
+  {
+   "fn": "lighter",
+   "args": [
+    110.0,
+    2.0
+   ],
+   "expect": -1.0
+  },
+  {
+   "fn": "lighter",
+   "args": [
+    -10.0,
+    2.0
+   ],
+   "expect": -1.0
+  },
+  {
+   "fn": "lighterUnsafe",
+   "args": [
+    100.0,
+    2.0
+   ],
+   "expect": 100.0
+  },
+  {
+   "fn": "darker",
+   "args": [
+    10.0,
+    20.0
+   ],
+   "expect": -1.0
+  },
+  {
+   "fn": "darker",
+   "args": [
+    110.0,
+    2.0
+   ],
+   "expect": -1.0
+  },
+  {
+   "fn": "darker",
+   "args": [
+    -10.0,
+    2.0
+   ],
+   "expect": -1.0
+  },
+  {
+   "fn": "darkerUnsafe",
+   "args": [
+    0.0,
+    2.0
+   ],
+   "expect": 0.0
+  }
+ ],
+ "contrastSrc": "https://github.com/material-foundation/material-color-utilities/blob/main/typescript/contrast/contrast_test.ts",
+ "roundTrip": {
+  "from": "https://github.com/material-foundation/material-color-utilities/blob/main/dart/test/hct_test.dart",
+  "gamutMap": [
+   "#FF0000",
+   "#00FF00",
+   "#0000FF",
+   "#FFFFFF",
+   "#777777"
+  ],
+  "grid": {
+   "hue": [
+    15,
+    360,
+    30
+   ],
+   "chroma": [
+    0,
+    100,
+    10
+   ],
+   "tone": [
+    20,
+    80,
+    10
+   ],
+   "hueTol": 4.0,
+   "chromaOver": 2.5,
+   "toneTol": 0.5
+  }
+ }
+}

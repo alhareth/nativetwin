@@ -1,0 +1,126 @@
+name: versions
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: versions
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.apply.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: apply
+        run: |
+          python3 scripts/nativetwin.py versions --apply > versions-report.json
+          python3 - <<'EOF'
+          import json, os
+          d = json.load(open("versions-report.json"))
+          applied = d.get("applied") or {}
+          rows = ["| | from | to |", "|---|---|---|"] + [f"| {k} | {a} | {b} |" for k, (a, b) in sorted(applied.items())]
+          with open("summary.md", "w") as f:
+              f.write("Newer stable versions found this week:\n\n" + "\n".join(rows) + "\n")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("changed=" + ("true" if applied else "false") + "\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write("\n".join(rows) if applied else "All versions are current.")
+          EOF
+      - if: steps.apply.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: versions
+          path: |
+            versions.json
+            summary.md
+
+  android:
+    needs: check
+    if: needs.check.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: versions
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+      - run: python3 scripts/nativetwin.py selftest --platform android --out "$RUNNER_TEMP/selftest"
+
+  ios:
+    needs: check
+    if: needs.check.outputs.changed == 'true'
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: versions
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - run: python3 scripts/nativetwin.py selftest --platform ios --out "$RUNNER_TEMP/selftest"
+
+  pull-request:
+    needs: [check, android, ios]
+    if: needs.check.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: versions
+      - run: printf '\nselftest passed on Android and iOS with these versions.\n' >> summary.md
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: versions/weekly
+          add-paths: versions.json
+          commit-message: Update library versions
+          title: Update library versions
+          body-path: summary.md
+
+  report-failure:
+    needs: [check, android, ios]
+    if: failure() && needs.check.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: versions
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            echo "The weekly version update did not pass selftest, so \`versions.json\` was not changed."
+            echo
+            cat summary.md
+            echo
+            echo "Run: $RUN_URL"
+          } > issue.md
+          gh issue create --repo "${{ github.repository }}" --title "Weekly version update failed selftest" --body-file issue.md

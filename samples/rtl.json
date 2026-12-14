@@ -1,0 +1,275 @@
+{
+  "schema": 1,
+  "app": {
+    "name": "Dalil",
+    "id": "com.example.dalil",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "defaultLanguage": "ar",
+    "minOS": {
+      "ios": "17.0",
+      "android": 26
+    }
+  },
+  "settings": {
+    "level": "beginner",
+    "chatLanguages": [
+      "ar",
+      "en"
+    ],
+    "tests": false
+  },
+  "theme": {
+    "primary": "#00897B",
+    "secondary": "#795548",
+    "tertiary": "#FF7043",
+    "dark": "system"
+  },
+  "data": {
+    "source": "mock",
+    "baseUrl": null,
+    "auth": "token",
+    "offlineWrites": false
+  },
+  "auth": {
+    "type": "phone",
+    "register": false,
+    "forgot": false,
+    "guest": false
+  },
+  "capabilities": [],
+  "permissions": [
+    {
+      "type": "location",
+      "page": 3,
+      "reason": {
+        "ar": "عرض الأماكن القريبة منك",
+        "en": "Show places near you"
+      }
+    },
+    {
+      "type": "notifications",
+      "page": 3,
+      "reason": {
+        "ar": "تذكيرك بالأماكن المحفوظة",
+        "en": "Remind you about saved places"
+      }
+    },
+    {
+      "type": "microphone",
+      "page": 3,
+      "reason": {
+        "ar": "البحث بالصوت",
+        "en": "Search by voice"
+      }
+    },
+    {
+      "type": "contacts",
+      "page": 3,
+      "reason": {
+        "ar": "مشاركة مكان مع صديق",
+        "en": "Share a place with a friend"
+      }
+    },
+    {
+      "type": "calendar",
+      "page": 3,
+      "reason": {
+        "ar": "إضافة زيارة إلى التقويم",
+        "en": "Add a visit to your calendar"
+      }
+    },
+    {
+      "type": "bluetooth",
+      "page": 3,
+      "reason": {
+        "ar": "العثور على الإشارات القريبة",
+        "en": "Find nearby beacons"
+      }
+    }
+  ],
+  "models": {
+    "Place": {
+      "id": {
+        "type": "String",
+        "required": true
+      },
+      "name": {
+        "type": "String",
+        "required": true
+      },
+      "city": {
+        "type": "String"
+      },
+      "rating": {
+        "type": "Double"
+      },
+      "visitedAt": {
+        "type": "Date"
+      }
+    }
+  },
+  "enums": {},
+  "endpoints": [
+    {
+      "id": "getPlaces",
+      "method": "GET",
+      "path": "/places",
+      "returns": "[Place]"
+    },
+    {
+      "id": "getPlace",
+      "method": "GET",
+      "path": "/places/{id}",
+      "returns": "Place"
+    }
+  ],
+  "components": {
+    "PlaceCard": {
+      "model": "Place",
+      "fields": [
+        {
+          "n": 1,
+          "bind": "name"
+        },
+        {
+          "n": 2,
+          "bind": "city"
+        },
+        {
+          "n": 3,
+          "bind": "visitedAt",
+          "rule": "relative date"
+        }
+      ],
+      "tap": 2
+    }
+  },
+  "pages": [
+    {
+      "n": 1,
+      "name": "Places",
+      "kind": "list",
+      "tab": true,
+      "icon": "place",
+      "status": "todo",
+      "description": "Saved places.",
+      "args": {},
+      "empty": {
+        "text": "لا توجد أماكن بعد"
+      },
+      "elements": [
+        {
+          "id": "A",
+          "type": "title",
+          "text": "الأماكن"
+        },
+        {
+          "id": "B",
+          "type": "search",
+          "text": "ابحث عن مكان"
+        },
+        {
+          "id": "C",
+          "type": "list",
+          "of": "PlaceCard",
+          "load": "getPlaces",
+          "offline": true
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "name": "Place",
+      "kind": "detail",
+      "tab": false,
+      "status": "todo",
+      "description": "One place.",
+      "model": "Place",
+      "load": "getPlace",
+      "args": {
+        "id": "String"
+      },
+      "elements": [
+        {
+          "id": "A",
+          "type": "title",
+          "bind": "name"
+        },
+        {
+          "id": "B",
+          "type": "text",
+          "bind": "city"
+        },
+        {
+          "id": "C",
+          "type": "text",
+          "bind": "rating"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "name": "Tools",
+      "kind": "custom",
+      "tab": true,
+      "icon": "build",
+      "status": "todo",
+      "description": "Nearby, voice search, reminders.",
+      "args": {},
+      "elements": []
+    },
+    {
+      "n": 4,
+      "name": "Settings",
+      "kind": "settings",
+      "tab": true,
+      "icon": "settings",
+      "status": "todo",
+      "description": "App settings.",
+      "args": {},
+      "elements": [
+        {
+          "id": "A",
+          "type": "title",
+          "text": "الإعدادات"
+        },
+        {
+          "id": "B",
+          "type": "toggle",
+          "text": "الإشعارات"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "name": "Login",
+      "kind": "login",
+      "tab": false,
+      "status": "todo",
+      "args": {},
+      "elements": []
+    }
+  ],
+  "removedPages": [],
+  "translations": {
+    "ar": {
+      "Phone": "الهاتف",
+      "Tools": "الأدوات"
+    },
+    "en": {
+      "ابحث عن مكان": "Search for a place",
+      "الأماكن": "Places",
+      "الإشعارات": "Notifications",
+      "الإعدادات": "Settings",
+      "لا توجد أماكن بعد": "No places yet",
+      "Tools": "Tools"
+    }
+  }
+}

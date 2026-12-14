@@ -1,0 +1,699 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "nativetwin spec",
+  "type": "object",
+  "required": [
+    "schema",
+    "app",
+    "settings",
+    "theme",
+    "data",
+    "auth",
+    "capabilities",
+    "permissions",
+    "models",
+    "enums",
+    "endpoints",
+    "components",
+    "pages",
+    "removedPages"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "app": {
+      "type": "object",
+      "required": [
+        "name",
+        "id",
+        "platforms",
+        "languages",
+        "defaultLanguage",
+        "minOS"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+        },
+        "platforms": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "ios",
+              "android"
+            ]
+          }
+        },
+        "languages": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/lang"
+          }
+        },
+        "defaultLanguage": {
+          "$ref": "#/$defs/lang"
+        },
+        "icon": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "\\.png$"
+            }
+          ]
+        },
+        "minOS": {
+          "type": "object",
+          "required": [
+            "ios",
+            "android"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "ios": {
+              "type": "string",
+              "pattern": "^1[7-9]\\.[0-9]$|^2[0-9]\\.[0-9]$"
+            },
+            "android": {
+              "type": "integer",
+              "minimum": 26,
+              "maximum": 40
+            }
+          }
+        }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "required": [
+        "level",
+        "chatLanguages",
+        "tests"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "enum": [
+            "beginner",
+            "intermediate",
+            "pro"
+          ]
+        },
+        "chatLanguages": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/lang"
+          }
+        },
+        "tests": {
+          "type": "boolean"
+        }
+      }
+    },
+    "theme": {
+      "type": "object",
+      "required": [
+        "primary",
+        "secondary",
+        "tertiary",
+        "dark"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "primary": {
+          "$ref": "#/$defs/color"
+        },
+        "secondary": {
+          "$ref": "#/$defs/color"
+        },
+        "tertiary": {
+          "$ref": "#/$defs/color"
+        },
+        "dark": {
+          "enum": [
+            "system",
+            "light",
+            "dark"
+          ]
+        }
+      }
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "source",
+        "baseUrl",
+        "auth",
+        "offlineWrites"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "enum": [
+            "mock",
+            "api"
+          ]
+        },
+        "baseUrl": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^https?://[^\\s]+$"
+            }
+          ]
+        },
+        "auth": {
+          "enum": [
+            "none",
+            "token"
+          ]
+        },
+        "offlineWrites": {
+          "type": "boolean"
+        }
+      }
+    },
+    "auth": {
+      "type": "object",
+      "required": [
+        "type",
+        "register",
+        "forgot",
+        "guest"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/authType"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/authType"
+              }
+            }
+          ]
+        },
+        "register": {
+          "type": "boolean"
+        },
+        "forgot": {
+          "type": "boolean"
+        },
+        "guest": {
+          "type": "boolean"
+        }
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "images",
+          "analytics",
+          "crash",
+          "push"
+        ]
+      }
+    },
+    "permissions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "page",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "enum": [
+              "camera",
+              "photos",
+              "location",
+              "microphone",
+              "contacts",
+              "notifications",
+              "bluetooth",
+              "calendar"
+            ]
+          },
+          "page": {
+            "$ref": "#/$defs/pageNumber"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "object",
+                "propertyNames": {
+                  "$ref": "#/$defs/lang"
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "models": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/typeName"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {
+          "$ref": "#/$defs/memberName"
+        },
+        "additionalProperties": {
+          "$ref": "#/$defs/field"
+        }
+      }
+    },
+    "enums": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/typeName"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "$ref": "#/$defs/memberName"
+        }
+      }
+    },
+    "endpoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "method",
+          "path"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/memberName"
+          },
+          "method": {
+            "enum": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^/"
+          },
+          "body": {
+            "$ref": "#/$defs/typeRef"
+          },
+          "returns": {
+            "$ref": "#/$defs/typeRef"
+          }
+        }
+      }
+    },
+    "components": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/typeName"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "model",
+          "fields"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "model": {
+            "$ref": "#/$defs/typeName"
+          },
+          "fields": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "n",
+                "bind"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "n": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "bind": {
+                  "$ref": "#/$defs/bindPath"
+                },
+                "rule": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "tap": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/$defs/pageNumber"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/page"
+      }
+    },
+    "removedPages": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/pageNumber"
+      }
+    },
+    "translations": {
+      "type": "object",
+      "description": "Per language: source text as written in the spec (or a built-in English text) to the text shown in that language.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "$defs": {
+    "lang": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+    },
+    "color": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        }
+      ]
+    },
+    "authType": {
+      "enum": [
+        "none",
+        "email",
+        "phone",
+        "google",
+        "apple"
+      ]
+    },
+    "pageNumber": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "typeName": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Za-z0-9]*$"
+    },
+    "memberName": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9]*$"
+    },
+    "typeRef": {
+      "type": "string",
+      "pattern": "^(\\[[A-Z][A-Za-z0-9]*\\]|[A-Z][A-Za-z0-9]*)$"
+    },
+    "bindPath": {
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*)*$"
+    },
+    "field": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/typeRef"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "default": {}
+      }
+    },
+    "link": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "to": {
+          "$ref": "#/$defs/pageNumber"
+        },
+        "kind": {
+          "enum": [
+            "push",
+            "sheet",
+            "replace",
+            "tab",
+            "back"
+          ]
+        },
+        "args": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/memberName"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/bindPath"
+          }
+        },
+        "result": {
+          "$ref": "#/$defs/memberName"
+        }
+      }
+    },
+    "element": {
+      "type": "object",
+      "required": [
+        "id",
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z]{1,2}$"
+        },
+        "type": {
+          "enum": [
+            "back",
+            "title",
+            "text",
+            "section",
+            "divider",
+            "image",
+            "button",
+            "primary-action",
+            "input",
+            "toggle",
+            "date",
+            "options",
+            "confirm",
+            "search",
+            "tabs",
+            "list",
+            "custom"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "bind": {
+          "$ref": "#/$defs/bindPath"
+        },
+        "of": {
+          "$ref": "#/$defs/typeName"
+        },
+        "load": {
+          "$ref": "#/$defs/memberName"
+        },
+        "offline": {
+          "type": "boolean"
+        },
+        "link": {
+          "$ref": "#/$defs/link"
+        },
+        "platform": {
+          "enum": [
+            "ios",
+            "android"
+          ]
+        },
+        "sameOnBoth": {
+          "type": "boolean"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "page": {
+      "type": "object",
+      "required": [
+        "n",
+        "name",
+        "kind",
+        "tab",
+        "status",
+        "args",
+        "elements"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "n": {
+          "$ref": "#/$defs/pageNumber"
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9 ]*$"
+        },
+        "kind": {
+          "enum": [
+            "list",
+            "detail",
+            "form",
+            "settings",
+            "custom",
+            "login",
+            "register",
+            "forgot"
+          ]
+        },
+        "tab": {
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "todo",
+            "built",
+            "failed"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "icon": {
+          "enum": [
+            "home",
+            "list",
+            "search",
+            "settings",
+            "person",
+            "cart",
+            "favorite",
+            "star",
+            "notifications",
+            "info",
+            "email",
+            "phone",
+            "place",
+            "calendar",
+            "edit",
+            "share",
+            "lock",
+            "build"
+          ]
+        },
+        "model": {
+          "$ref": "#/$defs/typeName"
+        },
+        "load": {
+          "$ref": "#/$defs/memberName"
+        },
+        "args": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/memberName"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/typeRef"
+          }
+        },
+        "empty": {
+          "type": "object",
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "action": {
+              "$ref": "#/$defs/pageNumber"
+            }
+          }
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/element"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+nativetwin
+Copyright 2026 nativetwin contributors
+
+This product includes software developed by Google LLC:
+Material Color Utilities
+https://github.com/material-foundation/material-color-utilities
+Copyright 2021 Google LLC
+Licensed under the Apache License, Version 2.0.
+
+scripts/colors.py is a Python port of parts of Material Color Utilities
+(HCT color space, CAM16, HCT solver, tonal palettes, dynamic color
+scheme "tonal spot" with the 2021 color spec, and contrast utilities).
+The numeric tables in scripts/colors.py are copied from that project.
+tests/colors_reference.json contains expected values taken from that
+project's published tests.
